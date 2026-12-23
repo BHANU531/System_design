@@ -2,6 +2,11 @@
 
 An engineering journal about understanding systems through hands-on experiments. Rather than memorizing definitions, I run experiments, predict outcomes, inspect failures and investigate why they happen.
 
+## Chapters
+
+1. [Database internals](#chapter-01--database-internals)
+2. [Read replicas — I saved my profile. Why did the old bio come back?](02-read-replicas.md)
+
 ## Chapter 01 — Database internals
 *December 21, 2026 · PostgreSQL 16*
 
@@ -107,13 +112,17 @@ The key discovery: UPDATE establishes its snapshot before waiting for the confli
 
 **Production takeaway:** Handle SQLSTATE 40001 by retrying the entire transaction with a fresh snapshot, including the reads and decisions that led to the write. Use bounded retries and avoid repeating non-idempotent external side effects.
 
+## [Chapter 02 — Read replicas](02-read-replicas.md)
+
+A profile update succeeds, but the next read shows the old bio. Follow the write from Spring Boot to PostgreSQL, estimate how long a replica takes to catch up, and size the read pool for a failure.
+
 ## Coming next
 
 - Deadlocks and consistent lock ordering
 - Serializable isolation and write skew
 - Triggers and transactional side effects
 - Indexes and query execution plans
-- Scaling, replication and distributed systems
+- Sharding and distributed systems
 
 ## References
 
