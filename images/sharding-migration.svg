@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 584" width="1080" height="584" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">A profile changes while bucket 11 is moving</title>
+<desc id="desc">Server B accepts writes during the copy. A change stream brings F up to date. Writes pause briefly while the router changes owners.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435D71"/></marker></defs>
+<rect x="0" y="0" width="1080" height="584" rx="18" fill="#F7F9FC" stroke="none" />
+<text x="38" y="43" text-anchor="start" font-size="18" font-weight="700" fill="#08675C">SYSTEM DESIGN    /    SHARDING                                     </text>
+<text x="1040" y="43" text-anchor="end" font-size="18" font-weight="700" fill="#435D71">FIG. 03</text>
+<text x="38" y="95" text-anchor="start" font-size="36" font-weight="700" fill="#162D43">A profile changes while bucket 11 is moving</text>
+<text x="40" y="144" text-anchor="start" font-size="21" font-weight="700" fill="#435D71">Time</text>
+<text x="176" y="144" text-anchor="start" font-size="21" font-weight="700" fill="#435D71">Migration step</text>
+<text x="633" y="144" text-anchor="middle" font-size="21" font-weight="700" fill="#435D71">B · source</text>
+<text x="919" y="144" text-anchor="middle" font-size="21" font-weight="700" fill="#435D71">F · destination</text>
+<text x="40" y="203" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">10:00</text>
+<text x="176" y="203" text-anchor="start" font-size="22" font-weight="600" fill="#162D43">Start snapshot + CDC</text>
+<rect x="520" y="167" width="226" height="56" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="633" y="202.7" text-anchor="middle" font-size="22" font-weight="700" fill="#245499">Engineer</text>
+<rect x="806" y="167" width="226" height="56" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="919" y="202.7" text-anchor="middle" font-size="22" font-weight="700" fill="#245499">Empty</text>
+<text x="40" y="277" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">10:02</text>
+<text x="176" y="277" text-anchor="start" font-size="22" font-weight="600" fill="#162D43">Copy the profile</text>
+<rect x="520" y="241" width="226" height="56" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="633" y="276.7" text-anchor="middle" font-size="22" font-weight="700" fill="#245499">Engineer</text>
+<rect x="806" y="241" width="226" height="56" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="919" y="276.7" text-anchor="middle" font-size="22" font-weight="700" fill="#245499">Engineer</text>
+<path d="M754 269 L796 269" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="40" y="351" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">10:05</text>
+<text x="176" y="351" text-anchor="start" font-size="22" font-weight="600" fill="#162D43">User edits their bio</text>
+<rect x="520" y="315" width="226" height="56" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="633" y="350.7" text-anchor="middle" font-size="22" font-weight="700" fill="#08675C">Senior engineer</text>
+<rect x="806" y="315" width="226" height="56" rx="10" fill="#FFE9CE" stroke="none" />
+<text x="919" y="350.7" text-anchor="middle" font-size="22" font-weight="700" fill="#984108">Engineer</text>
+<text x="40" y="425" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">10:10</text>
+<text x="176" y="425" text-anchor="start" font-size="22" font-weight="600" fill="#162D43">Apply captured edit</text>
+<rect x="520" y="389" width="226" height="56" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="633" y="424.7" text-anchor="middle" font-size="22" font-weight="700" fill="#08675C">Senior engineer</text>
+<rect x="806" y="389" width="226" height="56" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="919" y="424.7" text-anchor="middle" font-size="22" font-weight="700" fill="#08675C">Senior engineer</text>
+<path d="M754 417 L796 417" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="40" y="499" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">10:11</text>
+<text x="176" y="499" text-anchor="start" font-size="22" font-weight="600" fill="#162D43">Finish cutover</text>
+<rect x="520" y="463" width="226" height="56" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="633" y="498.7" text-anchor="middle" font-size="22" font-weight="700" fill="#245499">Writes blocked</text>
+<rect x="806" y="463" width="226" height="56" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="919" y="498.7" text-anchor="middle" font-size="22" font-weight="700" fill="#08675C">Accepts writes</text>
+<text x="40" y="557" text-anchor="start" font-size="22" font-weight="500" fill="#435D71">At cutover, block new writes on B, drain pending changes, then route writes to F.</text>
+</svg>
