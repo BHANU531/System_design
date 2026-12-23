@@ -7,6 +7,10 @@ An engineering journal about understanding systems through hands-on experiments.
 1. [Database internals](#chapter-01--database-internals)
 2. [Read replicas — I saved my profile. Why did the old bio come back?](02-read-replicas.md)
 
+## Design principles worth implementing
+
+**[01 · Write-ahead logging in Go](design-principles/01-wal/)** — Build a small key-value store, crash it after a successful write, and recover the latest values from a snapshot and log.
+
 ## Chapter 01 — Database internals
 *December 21, 2026 · PostgreSQL 16*
 
