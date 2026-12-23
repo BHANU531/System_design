@@ -6,6 +6,7 @@ An engineering journal about understanding systems through hands-on experiments.
 
 1. [Database internals](#chapter-01--database-internals)
 2. [Read replicas — I saved my profile. Why did the old bio come back?](02-read-replicas.md)
+3. [Sharding — I added a sixth server. Where did my user go?](03-sharding.md)
 
 ## Design principles worth implementing
 
@@ -120,13 +121,17 @@ The key discovery: UPDATE establishes its snapshot before waiting for the confli
 
 A profile update succeeds, but the next read shows the old bio. Follow the write from Spring Boot to PostgreSQL, estimate how long a replica takes to catch up, and size the read pool for a failure.
 
+## [Chapter 03 — Sharding](03-sharding.md)
+
+Trace one profile across six servers. See how fixed buckets reduce data movement and how change data capture preserves edits during a migration. [Quick revision](03-sharding.md#quick-revision)
+
 ## Coming next
 
 - Deadlocks and consistent lock ordering
 - Serializable isolation and write skew
 - Triggers and transactional side effects
 - Indexes and query execution plans
-- Sharding and distributed systems
+- Shard key selection and consistent hashing
 
 ## References
 
