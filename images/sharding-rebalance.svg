@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Move five buckets. Leave the other 25 in place.</title>
+<desc id="desc">Servers A through E each transfer one 10 GB bucket to server F. Every server ends with five buckets, or 50 GB.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435D71"/></marker></defs>
+<rect x="0" y="0" width="1080" height="620" rx="18" fill="#F7F9FC" stroke="none" />
+<text x="38" y="43" text-anchor="start" font-size="18" font-weight="700" fill="#08675C">SYSTEM DESIGN    /    SHARDING                                     </text>
+<text x="1040" y="43" text-anchor="end" font-size="18" font-weight="700" fill="#435D71">FIG. 02</text>
+<text x="38" y="95" text-anchor="start" font-size="36" font-weight="700" fill="#162D43">Move five buckets. Leave the other 25 in place.</text>
+<text x="40" y="141" text-anchor="start" font-size="23" font-weight="500" fill="#435D71">Each numbered bucket holds 10 GB. Teal buckets move to the new server.</text>
+<text x="40" y="198" text-anchor="start" font-size="21" font-weight="700" fill="#435D71">From</text>
+<text x="338" y="198" text-anchor="middle" font-size="21" font-weight="700" fill="#435D71">Stays on its server</text>
+<text x="628" y="198" text-anchor="middle" font-size="21" font-weight="700" fill="#435D71">Moves</text>
+<text x="900" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#08675C">Server F</text>
+<rect x="780" y="214" width="240" height="314" rx="14" fill="#D4F4E9" stroke="none" />
+<rect x="40" y="220" width="68" height="52" rx="10" fill="#162D43" stroke="none" />
+<text x="74" y="254.4" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">A</text>
+<rect x="133" y="220" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="170" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">0</text>
+<rect x="216" y="220" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="253" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">1</text>
+<rect x="299" y="220" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="336" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">2</text>
+<rect x="382" y="220" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="419" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">3</text>
+<rect x="465" y="220" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="502" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">4</text>
+<rect x="584" y="220" width="88" height="52" rx="10" fill="#08675C" stroke="none" />
+<text x="628" y="254.05" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">5</text>
+<path d="M686 246 L765 246" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="900" y="254" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">Bucket 5</text>
+<rect x="40" y="282" width="68" height="52" rx="10" fill="#162D43" stroke="none" />
+<text x="74" y="316.4" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">B</text>
+<rect x="133" y="282" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="170" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">6</text>
+<rect x="216" y="282" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="253" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">7</text>
+<rect x="299" y="282" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="336" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">8</text>
+<rect x="382" y="282" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="419" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">9</text>
+<rect x="465" y="282" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="502" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">10</text>
+<rect x="584" y="282" width="88" height="52" rx="10" fill="#08675C" stroke="none" />
+<text x="628" y="316.05" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">11</text>
+<path d="M686 308 L765 308" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="900" y="316" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">Bucket 11</text>
+<rect x="40" y="344" width="68" height="52" rx="10" fill="#162D43" stroke="none" />
+<text x="74" y="378.4" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">C</text>
+<rect x="133" y="344" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="170" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">12</text>
+<rect x="216" y="344" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="253" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">13</text>
+<rect x="299" y="344" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="336" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">14</text>
+<rect x="382" y="344" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="419" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">15</text>
+<rect x="465" y="344" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="502" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">16</text>
+<rect x="584" y="344" width="88" height="52" rx="10" fill="#08675C" stroke="none" />
+<text x="628" y="378.05" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">17</text>
+<path d="M686 370 L765 370" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="900" y="378" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">Bucket 17</text>
+<rect x="40" y="406" width="68" height="52" rx="10" fill="#162D43" stroke="none" />
+<text x="74" y="440.4" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">D</text>
+<rect x="133" y="406" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="170" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">18</text>
+<rect x="216" y="406" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="253" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">19</text>
+<rect x="299" y="406" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="336" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">20</text>
+<rect x="382" y="406" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="419" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">21</text>
+<rect x="465" y="406" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="502" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">22</text>
+<rect x="584" y="406" width="88" height="52" rx="10" fill="#08675C" stroke="none" />
+<text x="628" y="440.05" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">23</text>
+<path d="M686 432 L765 432" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="900" y="440" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">Bucket 23</text>
+<rect x="40" y="468" width="68" height="52" rx="10" fill="#162D43" stroke="none" />
+<text x="74" y="502.4" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">E</text>
+<rect x="133" y="468" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="170" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">24</text>
+<rect x="216" y="468" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="253" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">25</text>
+<rect x="299" y="468" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="336" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">26</text>
+<rect x="382" y="468" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="419" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">27</text>
+<rect x="465" y="468" width="74" height="52" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="502" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">28</text>
+<rect x="584" y="468" width="88" height="52" rx="10" fill="#08675C" stroke="none" />
+<text x="628" y="502.05" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">29</text>
+<path d="M686 494 L765 494" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<text x="900" y="502" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">Bucket 29</text>
+<path d="M40 551 H1040" stroke="#B0C3D2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"  />
+<text x="40" y="593" text-anchor="start" font-size="24" font-weight="700" fill="#162D43">Final balance</text>
+<text x="244" y="593" text-anchor="start" font-size="24" font-weight="500" fill="#435D71">6 servers × 5 buckets × 10 GB = 300 GB total</text>
+</svg>
