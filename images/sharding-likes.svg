@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Two devices, one like</title>
+<desc id="desc">Both devices send the same user and post IDs. The same Redis set stores user 501 only once, so its size stays at one.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#435D71"/></marker></defs>
+<rect x="0" y="0" width="1080" height="460" rx="18" fill="#F7F9FC"/>
+<text x="38" y="43" text-anchor="start" font-size="18" font-weight="700" fill="#08675C">SYSTEM DESIGN   /   SHARDING</text>
+<text x="1040" y="43" text-anchor="end" font-size="18" font-weight="700" fill="#435D71">FIG. 05</text>
+<text x="38" y="95" text-anchor="start" font-size="36" font-weight="700" fill="#162D43">Two devices, one like</text>
+<text x="40" y="139" text-anchor="start" font-size="22" font-weight="500" fill="#435D71">Post 101 starts with zero likes. Both requests come from user 501.</text>
+<rect x="40" y="172" width="266" height="94" rx="12" fill="#E1EDFF"/>
+<text x="173" y="209" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">Phone · first</text>
+<text x="173" y="242" text-anchor="middle" font-size="21" font-weight="500" fill="#245499">Request A</text>
+<path d="M315 219 H386" stroke="#435D71" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="397" y="172" width="308" height="94" rx="12" fill="#D4F4E9"/>
+<text x="551" y="209" text-anchor="middle" font-size="23" font-weight="700" fill="#08675C">SADD returns 1</text>
+<text x="551" y="242" text-anchor="middle" font-size="21" font-weight="500" fill="#08675C">New member</text>
+<path d="M714 219 H777" stroke="#435D71" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="40" y="289" width="266" height="94" rx="12" fill="#E1EDFF"/>
+<text x="173" y="326" text-anchor="middle" font-size="23" font-weight="700" fill="#245499">Laptop · second</text>
+<text x="173" y="359" text-anchor="middle" font-size="21" font-weight="500" fill="#245499">Request B</text>
+<path d="M315 336 H386" stroke="#435D71" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="397" y="289" width="308" height="94" rx="12" fill="#FFE9CE"/>
+<text x="551" y="326" text-anchor="middle" font-size="23" font-weight="700" fill="#984108">SADD returns 0</text>
+<text x="551" y="359" text-anchor="middle" font-size="21" font-weight="500" fill="#984108">Already a member</text>
+<path d="M714 336 H777" stroke="#435D71" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="789" y="172" width="251" height="211" rx="12" fill="#162D43"/>
+<text x="914" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Shared Redis set</text>
+<text x="914" y="260" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">post:101:likes:1</text>
+<text x="914" y="314" text-anchor="middle" font-size="35" font-weight="700" fill="#D4F4E9">{ 501 }</text>
+<text x="914" y="357" text-anchor="middle" font-size="21" font-weight="500" fill="#FFFFFF">1 unique member</text>
+<text x="40" y="428" text-anchor="start" font-size="22" font-weight="500" fill="#435D71">Both devices compute the same bucket for this user. 501 % 5 = 1.</text>
+</svg>
