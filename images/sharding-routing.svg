@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 462" width="1080" height="462" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Where does user 10,001 go?</title>
+<desc id="desc">Direct modulo changes the destination from server B to F as soon as the divisor changes. With a fixed bucket, routing stays on B until the map changes.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435D71"/></marker></defs>
+<rect x="0" y="0" width="1080" height="462" rx="18" fill="#F7F9FC" stroke="none" />
+<text x="38" y="43" text-anchor="start" font-size="18" font-weight="700" fill="#08675C">SYSTEM DESIGN    /    SHARDING                                     </text>
+<text x="1040" y="43" text-anchor="end" font-size="18" font-weight="700" fill="#435D71">FIG. 01</text>
+<text x="38" y="95" text-anchor="start" font-size="36" font-weight="700" fill="#162D43">Where does user 10,001 go?</text>
+<text x="40" y="148" text-anchor="start" font-size="22" font-weight="600" fill="#435D71">Routing rule</text>
+<text x="433" y="148" text-anchor="middle" font-size="22" font-weight="600" fill="#435D71">5 servers</text>
+<text x="847" y="148" text-anchor="middle" font-size="22" font-weight="600" fill="#435D71">6 servers</text>
+<path d="M40 162 H1040" stroke="#B0C3D2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"  />
+<text x="40" y="215" text-anchor="start" font-size="24" font-weight="700" fill="#162D43">Direct modulo</text>
+<text x="40" y="248" text-anchor="start" font-size="21" font-weight="500" fill="#435D71">ID % servers</text>
+<rect x="245" y="183" width="376" height="86" rx="10" fill="#E1EDFF" stroke="none" />
+<text x="433" y="235.1" text-anchor="middle" font-size="26" font-weight="700" fill="#245499">10001 % 5 = 1  ·  B</text>
+<path d="M631 226 L647 226" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<rect x="659" y="183" width="376" height="86" rx="10" fill="#FFE9CE" stroke="none" />
+<text x="847" y="235.1" text-anchor="middle" font-size="26" font-weight="700" fill="#984108">10001 % 6 = 5  ·  F</text>
+<text x="40" y="328" text-anchor="start" font-size="24" font-weight="700" fill="#162D43">Fixed buckets</text>
+<text x="40" y="362" text-anchor="start" font-size="21" font-weight="500" fill="#435D71">ID % 30</text>
+<rect x="245" y="296" width="376" height="86" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="433" y="348.1" text-anchor="middle" font-size="26" font-weight="700" fill="#08675C">Bucket 11  ·  B</text>
+<path d="M631 339 L647 339" stroke="#435D71" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)" />
+<rect x="659" y="296" width="376" height="86" rx="10" fill="#D4F4E9" stroke="none" />
+<text x="847" y="348.1" text-anchor="middle" font-size="26" font-weight="700" fill="#08675C">Bucket 11  ·  B</text>
+<text x="40" y="431" text-anchor="start" font-size="23" font-weight="500" fill="#162D43">Adding F leaves the bucket map unchanged until we move the data.</text>
+</svg>
