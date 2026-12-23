@@ -123,7 +123,7 @@ A profile update succeeds, but the next read shows the old bio. Follow the write
 
 ## [Chapter 03 — Sharding](03-sharding.md)
 
-Trace one profile across six servers. See how fixed buckets reduce data movement and how change data capture preserves edits during a migration. [Quick revision](03-sharding.md#quick-revision)
+Trace one profile across six servers. See how fixed buckets reduce data movement and how change data capture preserves edits during a migration. Then [choose a shard key and handle a viral post](03-sharding.md#choosing-a-shard-key). [Quick revision](03-sharding.md#quick-revision)
 
 ## Coming next
 
@@ -131,7 +131,7 @@ Trace one profile across six servers. See how fixed buckets reduce data movement
 - Serializable isolation and write skew
 - Triggers and transactional side effects
 - Indexes and query execution plans
-- Shard key selection and consistent hashing
+- Consistent hashing and cross-shard transactions
 
 ## References
 
