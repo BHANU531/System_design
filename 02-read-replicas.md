@@ -4,6 +4,8 @@
 
 *Chapter 02 · PostgreSQL 16 · Read replicas*
 
+[Jump to quick revision on consistency and read routing](#quick-revision)
+
 My profile says “Software Engineer.” I change it to “Senior Software Engineer,” hit **Save**, and get a success message. When I refresh, the old bio is back. A second later, the new one appears.
 
 My first instinct would be to check whether the update committed. In a system with read replicas, I’d ask one more question. **Which database answered the refresh?**
@@ -92,6 +94,37 @@ A connection pool can limit concurrent work. It can’t absorb a sustained short
 If the primary fails, the problem changes. Before allowing writes on a promoted standby, the failover system must prevent the old primary from accepting writes. Otherwise, the two servers can accept conflicting updates.
 
 I now ask **how stale each read can be** before choosing where to send it. Then I check **how much traffic the remaining servers can handle** if one drops out.
+
+## Quick revision
+
+**How fresh does this read need to be?** I ask that before deciding where Spring Boot sends a query.
+
+### Three promises to remember
+
+- **Eventual consistency** — If updates stop and replication keeps working, the replicas eventually agree with the primary. “Eventually” gives me no deadline.
+- **Read your writes** — After I save my bio, my next read must show that update or a newer one. Other visitors might still see the old bio.
+- **Monotonic reads** — Once I’ve seen version 12, refreshing shouldn’t take me back to version 10, even if a different replica answers. This applies even when someone else made the edits.
+
+### Where would I send the request?
+
+| Request | Route | Reason |
+| --- | --- | --- |
+| Save a profile edit | Primary | The primary accepts writes. |
+| Refresh my profile after saving | Primary or a replica that has replayed my commit | I expect to see my edit. |
+| Browse a feed | Replica within the feed’s freshness limit | A small delay is acceptable. |
+| Reserve the last item at checkout | Primary, using one conditional update | Two buyers could both see the same item in stock if checking and reserving are separate. |
+| Run yesterday’s report | Replica caught up through the reporting cutoff | The report needs every change through that cutoff. |
+
+**Quick check.** After a profile edit, Spring Boot routes my reads to the primary for five seconds using a Redis flag. The replica takes ten seconds to apply the edit. I refresh at second seven. What could I see?
+
+<details>
+<summary>Reveal the answer</summary>
+
+I could see my old bio. The flag expired two seconds ago, and the replica still needs three more seconds. **A timer estimates freshness.** For a simple guarantee, send my profile reads to the primary.
+
+If I want to use a replica, I can save a WAL position (LSN) from the primary just after the commit. I can then start a fresh read on a replica that has replayed at least that position on the same replication history. If I can’t verify that, I use the primary.
+
+</details>
 
 ---
 
